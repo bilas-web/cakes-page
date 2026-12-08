@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سويت روز للكيك والورد | Sweet Rose</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --burgundy: #5e1928;
+      --burgundy-deep: #3e0d18;
+      --burgundy-soft: #7d2538;
+      --blush-bg: #f8f2f3;
+      --cream-card: #ffffff;
+      --rose-tint: #f2e4e7;
+      --gold-accent: #c99b52;
+      --ink: #241217;
+      --ink-muted: #695359;
+      --border: rgba(94, 25, 40, 0.14);
+      --radius: 20px;
+      --shadow: 0 14px 36px rgba(62, 13, 24, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--blush-bg);
+      color: var(--ink);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* Top Social Strip at the Very Top */
+    .social-top-bar {
+      background: var(--burgundy-deep);
+      color: #fff;
+      padding: 8px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .social-top-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .social-label {
+      color: #f4dce2;
+      font-weight: 600;
+    }
+
+    .social-links-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      text-decoration: none;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .social-pill:hover {
+      background: var(--burgundy-soft);
+      transform: translateY(-1px);
+    }
+
+    .sub-count {
+      background: var(--gold-accent);
+      color: #241217;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+    }
+
+    /* Main Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(248, 242, 243, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--burgundy);
+    }
+
+    .brand-emblem {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--burgundy);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: block;
+      color: var(--burgundy-deep);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      display: block;
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: var(--ink-muted);
+      font-weight: 700;
+      font-size: 0.93rem;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:hover {
+      color: var(--burgundy);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, var(--burgundy), var(--burgundy-deep));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 20px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(94, 25, 40, 0.22);
+      transition: transform 0.2s, filter 0.2s;
+    }
+
+    .btn-burgundy:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-rose-soft {
+      background: var(--rose-tint);
+      color: var(--burgundy);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-rose-soft:hover {
+      background: #e7d0d5;
+      border-color: var(--burgundy);
+    }
+
+    /* Banner Hero */
+    .banner-section {
+      max-width: 1220px;
+      margin: 26px auto 0;
+      padding: 0 20px;
+    }
+
+    .burgundy-banner {
+      background: linear-gradient(125deg, var(--burgundy-deep) 0%, var(--burgundy) 60%, var(--burgundy-soft) 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 42px 34px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .banner-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #fce8ed;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .burgundy-banner h1 {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 14px;
+    }
+
+    .burgundy-banner h1 span {
+      color: #f3ca86;
+    }
+
+    .burgundy-banner p {
+      color: #f3e2e6;
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+      max-width: 590px;
+    }
+
+    .banner-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-light-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-light-outline:hover {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .banner-showcase {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px;
+      padding: 12px;
+    }
+
+    .banner-showcase img {
+      width: 100%;
+      height: 255px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .banner-caption {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: #fce8ed;
+      padding: 0 4px;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1220px;
+      margin: 56px auto 0;
+      padding: 0 20px;
+    }
+
+    .sec-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .sec-top h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--burgundy-deep);
+    }
+
+    .sec-top p {
+      color: var(--ink-muted);
+      font-size: 0.92rem;
+    }
+
+    .cat-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip-btn {
+      background: var(--cream-card);
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .chip-btn.active,
+    .chip-btn:hover {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .demo-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .demo-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--burgundy);
+    }
+
+    .demo-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: var(--rose-tint);
+    }
+
+    .demo-card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .demo-tag {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--burgundy);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .demo-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--burgundy-deep);
+      margin-bottom: 6px;
+    }
+
+    .demo-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .demo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .demo-price {
+      font-weight: 800;
+      color: var(--burgundy);
+      font-size: 1.04rem;
+    }
+
+    /* Order & Map Layout */
+    .order-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .box-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .box-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--burgundy-deep);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .ctrl {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .ctrl.wide {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--burgundy-deep);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--blush-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--burgundy);
+      background: #fff;
+    }
+
+    .total-panel {
+      background: var(--rose-tint);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    .t-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .t-row.final {
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 8px;
+      margin-bottom: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--burgundy-deep);
+    }
+
+    .t-row.final span:last-child {
+      color: var(--burgundy);
+    }
+
+    .side-notes {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .note-box {
+      background: var(--blush-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.89rem;
+    }
+
+    .note-box span {
+      color: var(--burgundy);
+      font-weight: 700;
+    }
+
+    .map-holder {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      height: 250px;
+      background: var(--rose-tint);
+    }
+
+    .map-holder iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    footer {
+      margin-top: 64px;
+      background: var(--burgundy-deep);
+      color: #f3e2e6;
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.88rem;
+    }
+
+    footer strong {
+      color: #f3ca86;
+    }
+
+    @media (max-width: 920px) {
+      .burgundy-banner,
+      .order-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الشريط العلوي في أقصى الأعلى: إنستغرام وتيك توك وعدد المتابعين -->
+  <div class="social-top-bar">
+    <div class="social-top-inner">
+      <span class="social-label">تابع الحسابات الرسمية على منصات التواصل:</span>
+      <div class="social-links-group">
+        <a
+          class="social-pill"
+          href="https://www.instagram.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="igLink"
+        >
+          <span>Instagram</span>
+          <span class="sub-count" id="igFollowers">12.4K أبوني</span>
+        </a>
+        <a
+          class="social-pill"
+          href="https://www.tiktok.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          id="ttLink"
+        >
+          <span>TikTok</span>
+          <span class="sub-count" id="ttFollowers">28.9K أبوني</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- الهيدر الرئيسي -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <div class="brand-emblem">R</div>
+        <div>
+          <span class="brand-title">سويت روز للكيك والورد</span>
+          <span class="brand-sub">SWEET ROSE • CAKES & BLOOMS</span>
+        </div>
+      </a>
+      <nav class="nav-menu">
+        <a href="#menu">التشكيلة</a>
+        <a href="#order">الطلب المباشر</a>
+        <a href="#place">التوصيل والموقع</a>
+      </nav>
+      <a href="#order" class="btn-burgundy">اطلب الآن</a>
+    </div>
+  </header>
+
+  <!-- بانر برغندي -->
+  <section class="banner-section">
+    <div class="burgundy-banner">
+      <div>
+        <span class="banner-badge">نموذج عرض (Demo) • كيك وورد وهدايا</span>
+        <h1>كل تفصيلة في <span>سويت روز</span> مصممة لمناسباتك</h1>
+        <p>
+          كيكات محضرة بعناية، بوكسات ورد أنيقة، ولمسات تليق بأعياد الميلاد والخطوبات والهدايا المميزة. اختر التشكيلة، حدد الولاية ونوع التوصيل، وأرسل الطلب مباشرة عبر واتساب.
+        </p>
+        <div class="banner-actions">
+          <a href="#menu" class="btn-burgundy">استعراض الكيك والورد</a>
+          <a href="#order" class="btn-light-outline">حساب السعر والتوصيل</a>
+        </div>
+      </div>
+      <div class="banner-showcase">
+        <img
+          src="https://images.unsplash.com/photo-1562777717-dc6984f65a63?auto=format&fit=crop&w=900&q=80"
+          alt="تشكيلة كيك وورد سويت روز"
+          loading="lazy"
+        />
+        <div class="banner-caption">
+          <strong>Sweet Rose Demo</strong>
+          <span>كيك + ورد جاهز للإهداء</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم الكيك والورد -->
+  <section id="menu">
+    <div class="sec-top">
+      <div>
+        <h2>تشكيلة الكيك والورد</h2>
+        <p>اختر الفئة أو اضغط "اختيار" لملء الطلب مباشرة</p>
+      </div>
+      <div class="cat-chips" id="catChips">
+        <button type="button" class="chip-btn active" data-cat="all">الكل</button>
+        <button type="button" class="chip-btn" data-cat="كيك">كيك</button>
+        <button type="button" class="chip-btn" data-cat="كيك وورد">كيك وورد</button>
+        <button type="button" class="chip-btn" data-cat="ورد">ورد</button>
+      </div>
+    </div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </section>
+
+  <!-- قسم الطلب والموقع -->
+  <section id="order">
+    <div class="sec-top">
+      <div>
+        <h2>إرسال الطلب عبر واتساب</h2>
+        <p>حدد الولاية ونوع التوصيل والكمية لمعرفة المجموع</p>
+      </div>
+    </div>
+
+    <div class="order-wrap">
+      <form class="box-card" id="orderForm">
+        <h3>تفاصيل الطلب</h3>
+        <div class="grid-2">
+          <div class="ctrl">
+            <label for="fullName">الاسم الكامل</label>
+            <input type="text" id="fullName" required placeholder="مثال: أمينة منصور" />
+          </div>
+
+          <div class="ctrl">
+            <label for="phoneNum">رقم الهاتف</label>
+            <input type="tel" id="phoneNum" required placeholder="06XX XX XX XX" />
+          </div>
+
+          <div class="ctrl">
+            <label for="wilayaSel">الولاية</label>
+            <select id="wilayaSel" required></select>
+          </div>
+
+          <div class="ctrl">
+            <label for="deliveryMode">نوع التوصيل</label>
+            <select id="deliveryMode" required>
+              <option value="domicile">توصيل للبيت (À domicile)</option>
+              <option value="stopdesk">توصيل للمكتب (Stop Desk)</option>
+            </select>
+          </div>
+
+          <div class="ctrl">
+            <label for="itemSel">المنتج / البوكس</label>
+            <select id="itemSel" required></select>
+          </div>
+
+          <div class="ctrl">
+            <label for="qtyNum">الكمية</label>
+            <input type="number" id="qtyNum" min="1" max="50" value="1" required />
+          </div>
+
+          <div class="ctrl wide">
+            <label for="customNote">العبارة على الكيك، لون الورد، أو العنوان</label>
+            <textarea id="customNote" rows="2" placeholder="اكتب العبارة المطلوبة على الكيك أو تفاصيل العنوان..."></textarea>
+          </div>
+        </div>
+
+        <div class="total-panel">
+          <div class="t-row">
+            <span>سعر المنتجات:</span>
+            <span id="subTotalVal">0 دج</span>
+          </div>
+          <div class="t-row">
+            <span>سعر التوصيل:</span>
+            <span id="shipVal">0 دج</span>
+          </div>
+          <div class="t-row final">
+            <span>المجموع الإجمالي:</span>
+            <span id="grandVal">0 دج</span>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <button type="submit" class="btn-burgundy" style="width: 100%; padding: 13px 20px; font-size: 1rem;">
+            إرسال الطلب عبر واتساب
+          </button>
+        </div>
+      </form>
+
+      <div id="place" class="box-card">
+        <h3>التوصيل وموقعنا</h3>
+        <div class="side-notes">
+          <div class="note-box">
+            <strong>تجهيز حسب الطلب</strong>
+            <span>عناية بالتفاصيل والتغليف</span>
+          </div>
+          <div class="note-box">
+            <strong>خيارات التوصيل</strong>
+            <span>للبيت أو للمكتب (Stop Desk)</span>
+          </div>
+          <div class="note-box">
+            <strong>حسابات التواصل</strong>
+            <span>إنستغرام وتيك توك في الأعلى</span>
+          </div>
+        </div>
+
+        <div class="map-holder">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d409481.463849319!2d3.4218853629323203!3d36.696761160839145!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x128e521f646e1edb%3A0x35c0e93b4118c15d!2z2YjZhNin2YrYqSDYp9mE2KzYstin2KbYsQ!5e0!3m2!1sar!2sdz!4v1796592876779!5m2!1sar!2sdz" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <strong>سويت روز للكيك والورد (Sweet Rose)</strong> — جميع الحقوق محفوظة © <span id="year"></span>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "213552655609";
+
+    const SOCIAL_ACCOUNTS = {
+      instagramUrl: "https://www.instagram.com/",
+      instagramFollowers: "12.4K أبوني",
+      tiktokUrl: "https://www.tiktok.com/",
+      tiktokFollowers: "28.9K أبوني"
+    };
+
+    const PRODUCTS = [
+      {
+        id: "rose-velvet-cake-bloom",
+        category: "كيك وورد",
+        name: "كيك الكاكاو مع باقة ورد",
+        desc: "كيكة غنية بنكهة الكاكاو والكريمة الناعمة مع تنسيق ورد أنيق للإهداء.",
+        price: 5900,
+        img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "rose-berry-gift-box",
+        category: "كيك وورد",
+        name: "بوكس سويت روز الفاخر (كيك + ورد)",
+        desc: "تشكيلة مميزة تجمع بين كيكة مختارة وورود ناعمة للمناسبات والأعياد.",
+        price: 7400,
+        img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "rose-red-berry-cake",
+        category: "كيك",
+        name: "كيك التوت والكريمة",
+        desc: "طبقات طرية مع لمسة فواكه حمراء وكريمة خفيفة تناسب مختلف المناسبات.",
+        price: 4500,
+        img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        id: "rose-burgundy-bouquet",
+        category: "ورد",
+        name: "باقة ورد برغندي ووردي",
+        desc: "تنسيق ورد راقٍ بتغليف أنيق يمكن إهداؤه لوحده أو مرفقاً بالكيك.",
+        price: 3400,
+        img: "https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const WILAYAS = [
+      "01 - أدرار", "02 - الشلف", "03 - الأغواط", "04 - أم البواقي", "05 - باتنة",
+      "06 - بجاية", "07 - بسكرة", "08 - بشار", "09 - البليدة", "10 - البويرة",
+      "11 - تمنراست", "12 - تبسة", "13 - تلمسان", "14 - تيارت", "15 - تيزي وزو",
+      "16 - الجزائر", "17 - الجلفة", "18 - جيجل", "19 - سطيف", "20 - سعيدة",
+      "21 - سكيكدة", "22 - سيدي بلعباس", "23 - عنابة", "24 - قالمة", "25 - قسنطينة",
+      "26 - المدية", "27 - مستغانم", "28 - المسيلة", "29 - معسكر", "30 - ورقلة",
+      "31 - وهران", "32 - البيض", "33 - إليزي", "34 - برج بوعريريج", "35 - بومرداس",
+      "36 - الطارف", "37 - تندوف", "38 - تيسمسيلت", "39 - الوادي", "40 - خنشلة",
+      "41 - سوق أهراس", "42 - تيبازة", "43 - ميلة", "44 - عين الدفلى", "45 - النعامة",
+      "46 - عين تموشنت", "47 - غرداية", "48 - غليزان", "49 - تيميمون", "50 - برج باجي مختار",
+      "51 - أولاد جلال", "52 - بني عباس", "53 - إن صالح", "54 - إن قزام", "55 - تقرت",
+      "56 - جانت", "57 - المغير", "58 - المنيعة"
+    ];
+
+    const WILAYA_RATES = {
+      "01": { domicile: 1300, stopdesk: 850 },
+      "02": { domicile: 700,  stopdesk: 450 },
+      "03": { domicile: 900,  stopdesk: 550 },
+      "04": { domicile: 750,  stopdesk: 450 },
+      "05": { domicile: 750,  stopdesk: 450 },
+      "06": { domicile: 700,  stopdesk: 450 },
+      "07": { domicile: 850,  stopdesk: 550 },
+      "08": { domicile: 1100, stopdesk: 700 },
+      "09": { domicile: 600,  stopdesk: 400 },
+      "10": { domicile: 650,  stopdesk: 450 },
+      "11": { domicile: 1450, stopdesk: 950 },
+      "12": { domicile: 850,  stopdesk: 500 },
+      "13": { domicile: 750,  stopdesk: 450 },
+      "14": { domicile: 750,  stopdesk: 450 },
+      "15": { domicile: 650,  stopdesk: 450 },
+      "16": { domicile: 550,  stopdesk: 350 },
+      "17": { domicile: 850,  stopdesk: 550 },
+      "18": { domicile: 750,  stopdesk: 450 },
+      "19": { domicile: 700,  stopdesk: 450 },
+      "20": { domicile: 800,  stopdesk: 500 },
+      "21": { domicile: 750,  stopdesk: 450 },
+      "22": { domicile: 750,  stopdesk: 450 },
+      "23": { domicile: 800,  stopdesk: 500 },
+      "24": { domicile: 800,  stopdesk: 500 },
+      "25": { domicile: 750,  stopdesk: 450 },
+      "26": { domicile: 650,  stopdesk: 450 },
+      "27": { domicile: 700,  stopdesk: 450 },
+      "28": { domicile: 750,  stopdesk: 450 },
+      "29": { domicile: 750,  stopdesk: 450 },
+      "30": { domicile: 950,  stopdesk: 600 },
+      "31": { domicile: 700,  stopdesk: 450 },
+      "32": { domicile: 1050, stopdesk: 650 },
+      "33": { domicile: 1400, stopdesk: 900 },
+      "34": { domicile: 700,  stopdesk: 450 },
+      "35": { domicile: 600,  stopdesk: 400 },
+      "36": { domicile: 850,  stopdesk: 500 },
+      "37": { domicile: 1350, stopdesk: 850 },
+      "38": { domicile: 750,  stopdesk: 450 },
+      "39": { domicile: 950,  stopdesk: 600 },
+      "40": { domicile: 800,  stopdesk: 500 },
+      "41": { domicile: 800,  stopdesk: 500 },
+      "42": { domicile: 600,  stopdesk: 400 },
+      "43": { domicile: 750,  stopdesk: 450 },
+      "44": { domicile: 650,  stopdesk: 450 },
+      "45": { domicile: 1100, stopdesk: 700 },
+      "46": { domicile: 750,  stopdesk: 450 },
+      "47": { domicile: 1000, stopdesk: 650 },
+      "48": { domicile: 700,  stopdesk: 450 },
+      "49": { domicile: 1300, stopdesk: 800 },
+      "50": { domicile: 1500, stopdesk: 1000 },
+      "51": { domicile: 900,  stopdesk: 550 },
+      "52": { domicile: 1200, stopdesk: 750 },
+      "53": { domicile: 1350, stopdesk: 850 },
+      "54": { domicile: 1500, stopdesk: 1000 },
+      "55": { domicile: 950,  stopdesk: 600 },
+      "56": { domicile: 1450, stopdesk: 950 },
+      "57": { domicile: 900,  stopdesk: 550 },
+      "58": { domicile: 1100, stopdesk: 700 }
+    };
+
+    const cardsGrid = document.getElementById("cardsGrid");
+    const catChips = document.getElementById("catChips");
+    const itemSel = document.getElementById("itemSel");
+    const wilayaSel = document.getElementById("wilayaSel");
+    const deliveryMode = document.getElementById("deliveryMode");
+    const qtyNum = document.getElementById("qtyNum");
+    const subTotalVal = document.getElementById("subTotalVal");
+    const shipVal = document.getElementById("shipVal");
+    const grandVal = document.getElementById("grandVal");
+    const orderForm = document.getElementById("orderForm");
+
+    let currentCat = "all";
+
+    function applySocialConfig() {
+      const igLink = document.getElementById("igLink");
+      const igFollowers = document.getElementById("igFollowers");
+      const ttLink = document.getElementById("ttLink");
+      const ttFollowers = document.getElementById("ttFollowers");
+
+      igLink.href = SOCIAL_ACCOUNTS.instagramUrl;
+      igFollowers.textContent = SOCIAL_ACCOUNTS.instagramFollowers;
+      ttLink.href = SOCIAL_ACCOUNTS.tiktokUrl;
+      ttFollowers.textContent = SOCIAL_ACCOUNTS.tiktokFollowers;
+    }
+
+    function moneyDZD(val) {
+      return `${Number(val || 0).toLocaleString("ar-DZ")} دج`;
+    }
+
+    function calcShipping() {
+      const code = String(wilayaSel.value || "").split("-")[0].trim();
+      const mode = deliveryMode.value === "stopdesk" ? "stopdesk" : "domicile";
+      const rate = WILAYA_RATES[code];
+      if (!rate) return 0;
+      return Number(rate[mode] ?? 0);
+    }
+
+    function populateItems() {
+      itemSel.innerHTML = "";
+      PRODUCTS.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = `${p.name} — ${moneyDZD(p.price)}`;
+        itemSel.appendChild(opt);
+      });
+    }
+
+    function drawCards() {
+      cardsGrid.innerHTML = "";
+      const filtered = currentCat === "all"
+        ? PRODUCTS
+        : PRODUCTS.filter((item) => item.category === currentCat);
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "demo-card";
+        card.innerHTML = `
+          <div>
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            <div class="demo-card-body">
+              <div>
+                <span class="demo-tag">${item.category}</span>
+                <h3 class="demo-title">${item.name}</h3>
+                <p class="demo-desc">${item.desc}</p>
+              </div>
+              <div class="demo-foot">
+                <span class="demo-price">${moneyDZD(item.price)}</span>
+                <button type="button" class="btn-rose-soft" data-id="${item.id}">اختيار</button>
+              </div>
+            </div>
+          </div>
+        `;
+        card.querySelector("button").addEventListener("click", () => {
+          itemSel.value = item.id;
+          updateTotals();
+          document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+        });
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    function populateWilayas() {
+      wilayaSel.innerHTML = "";
+      WILAYAS.forEach((w) => {
+        const opt = document.createElement("option");
+        opt.value = w;
+        opt.textContent = w;
+        if (w.startsWith("16")) opt.selected = true;
+        wilayaSel.appendChild(opt);
+      });
+    }
+
+    function updateTotals() {
+      const prod = PRODUCTS.find((p) => p.id === itemSel.value) || PRODUCTS[0];
+      const qty = Math.max(1, parseInt(qtyNum.value || "1", 10));
+      const sub = prod.price * qty;
+      const ship = calcShipping();
+      const total = sub + ship;
+
+      subTotalVal.textContent = moneyDZD(sub);
+      shipVal.textContent = moneyDZD(ship);
+      grandVal.textContent = moneyDZD(total);
+    }
+
+    catChips.querySelectorAll("button[data-cat]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catChips.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.getAttribute("data-cat");
+        drawCards();
+      });
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      const phone = document.getElementById("phoneNum").value.trim();
+      const wilaya = wilayaSel.value;
+      const modeText = deliveryMode.value === "stopdesk" ? "للمكتب (Stop Desk)" : "للبيت (À domicile)";
+      const prod = PRODUCTS.find((p) => p.id === itemSel.value) || PRODUCTS[0];
+      const qty = Math.max(1, parseInt(qtyNum.value || "1", 10));
+      const note = document.getElementById("customNote").value.trim();
+      const ship = calcShipping();
+      const total = prod.price * qty + ship;
+
+      const message = [
+        "طلب جديد — سويت روز (Sweet Rose)",
+        `الاسم: ${name}`,
+        `الهاتف: ${phone}`,
+        `الولاية: ${wilaya}`,
+        `التوصيل: ${modeText} (${moneyDZD(ship)})`,
+        `المنتج: ${prod.name}`,
+        `الكمية: ${qty}`,
+        `المجموع الكلي: ${moneyDZD(total)}`,
+        note ? `ملاحظات / العبارة / العنوان: ${note}` : ""
+      ].filter(Boolean).join("\n");
+
+      const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(waLink, "_blank", "noopener,noreferrer");
+    });
+
+    [itemSel, wilayaSel, deliveryMode, qtyNum].forEach((el) => {
+      el.addEventListener("change", updateTotals);
+      el.addEventListener("input", updateTotals);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    applySocialConfig();
+    populateItems();
+    populateWilayas();
+    drawCards();
+    updateTotals();
+  </script>
+</body>
+</html>
